@@ -247,19 +247,19 @@ def generate_ics(trash_ids_per_day, output_path, year=2026, timezone='Europe/Ber
         try:
             date = datetime(year, month, day)
             uid = f"trash-{date.strftime('%Y%m%d')}-{uuid.uuid4()}@local"
-            start = date.replace(hour=6).strftime("%Y%m%dT060000")
-            end = date.replace(hour=7).strftime("%Y%m%dT070000")
+            start = date.replace(hour=8, minute=30).strftime("%Y%m%dT%H%M%S")
+            end = date.replace(hour=9, minute=30).strftime("%Y%m%dT%H%M%S")
             names = [TRASH_COLORS[t]['name'] for t in trash_ids if t in TRASH_COLORS]
             summary = f"{' und '.join(names)}"
             desc = ", ".join([TRASH_COLORS[t]['desc'] for t in trash_ids if t in TRASH_COLORS])
-            
+
             ics.extend([
-                "BEGIN:VEVENT", 
-                f"UID:{uid}", 
+                "BEGIN:VEVENT",
+                f"UID:{uid}",
                 f"DTSTAMP:{datetime.now().strftime('%Y%m%dT%H%M%S')}Z",
-                f"DTSTART:{start}", 
-                f"DTEND:{end}", 
-                f"SUMMARY:{summary}", 
+                f"DTSTART:{start}",
+                f"DTEND:{end}",
+                f"SUMMARY:{summary}",
                 f"DESCRIPTION:{desc}",
                 "TRANSP:OPAQUE",
             ])
@@ -268,8 +268,8 @@ def generate_ics(trash_ids_per_day, output_path, year=2026, timezone='Europe/Ber
             ics.extend([
                 "BEGIN:VALARM",
                 "ACTION:DISPLAY",
-                f"DESCRIPTION:Reminder (1 day before): {summary}",
-                "TRIGGER:-P1D",  # 1 day before the event
+                f"DESCRIPTION:Reminder (15 hours before, so 17:30): {summary}",
+                "TRIGGER:-PT15H",
                 "END:VALARM"
             ])
             
