@@ -23,6 +23,16 @@ This tool automatically detects grid cells in a calendar image, identifies color
 | S    | Special Waste           | Sondermüll       |
 | GA   | Garden Waste            | Gartenabfälle    |
 
+## Project Structure
+
+| File                        | Purpose                                            |
+| --------------------------- | -------------------------------------------------- |
+| `gen_ics.py`                | CLI entry point: parses args, iterates cells       |
+| `trash_calendar/grid.py`    | Calendar grid detection (Hough lines → cell rects) |
+| `trash_calendar/badges.py`  | Trash type colors and badge detection              |
+| `trash_calendar/ics_writer.py` | ICS calendar file generation                    |
+| `debug.py`                  | Standalone diagnostic tool for feature detection   |
+
 ## Installation
 
 ### Requirements

@@ -1,3 +1,17 @@
-**.jpg
-**.png
-**.ics
+# Images (calendar screenshots, debug/cell exports)
+*.jpg
+*.png
+*.jpeg
+*.webp
+
+# Generated calendars
+*.ics
+
+# Tool output directories
+debug_output/
+cells/
+.acl-recovery/
+
+# Python
+__pycache__/
+*.pyc

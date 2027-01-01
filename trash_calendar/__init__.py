@@ -1,0 +1,1 @@
+"""Trash calendar image to ICS parser package."""
